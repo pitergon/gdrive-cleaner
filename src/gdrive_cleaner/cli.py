@@ -192,7 +192,7 @@ def confirm_deleting(args: argparse.Namespace, items_count: int, source_msg: str
         )
 
     confirm = error_console.input("\nAre you sure you want to proceed? (yes/no): ")
-    return confirm.lower() == "yes"
+    return confirm.lower() in ("y", "yes")
 
 
 def confirm_copying(args: argparse.Namespace, source_msg: str, target_msg: str) -> bool:
@@ -207,12 +207,12 @@ def confirm_copying(args: argparse.Namespace, source_msg: str, target_msg: str) 
     error_console.print(f"\n[!] READY TO COPY: {source_msg} to {target_msg}")
 
     confirm = error_console.input(f"\nCopy {source_msg} to {target_msg}? (yes/no): ")
-    return confirm.lower() == "yes"
+    return confirm.lower() in ("y", "yes")
 
 
 def confirm_saving_report() -> bool:
     confirm = error_console.input("\nSave detailed CSV report to Reports folder? (yes/no): ")
-    return confirm.lower() == "yes"
+    return confirm.lower() in ("y", "yes")
 
 
 def print_summary(result: OperationResult):
