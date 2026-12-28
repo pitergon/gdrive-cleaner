@@ -128,3 +128,15 @@ def test_main_exits_when_service_account_is_missing(monkeypatch, tmp_path, mock_
     assert "Error: Service account file not found:" in mock_error_console.get_output()
     drive_builder.assert_not_called()
     ops_builder.assert_not_called()
+
+
+def test_main_prints_version_and_exits(monkeypatch, capsys):
+    monkeypatch.setattr(cli_module, "get_version", lambda: "1.0.2")
+    monkeypatch.setattr(cli_module.sys, "argv", ["gdrive-cleaner", "--version"])
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.main()
+
+    assert exc_info.value.code == 0
+    captured = capsys.readouterr()
+    assert "gdrive-cleaner 1.0.2" in captured.out

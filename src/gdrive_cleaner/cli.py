@@ -6,6 +6,7 @@ import pydoc
 import sys
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
+from importlib.metadata import PackageNotFoundError, version as package_version
 from pathlib import Path
 
 import pandas as pd
@@ -318,6 +319,14 @@ def save_operation_report(
     error_console.print(f"\n[green]\u2714[/green] Detailed report saved to: '{output_path}'")
 
 
+def get_version() -> str:
+    """Return installed package version."""
+    try:
+        return package_version("gdrive-cleaner")
+    except PackageNotFoundError:
+        return "unknown"
+
+
 def build_parser():
     epilog = """
     Examples:
@@ -365,6 +374,12 @@ def build_parser():
         description="Google Drive maintenance tool for listing, deleting and downloading files.",
         epilog=epilog,
         formatter_class=formatter,
+    )
+    main_parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {get_version()}",
     )
     subparsers = main_parser.add_subparsers(dest="command", required=True)
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gdrive-cleaner"
-version = "1.0.1"
+version = "1.0.2"
 description = "Google Drive maintenance CLI"
 readme = "README.md"
 requires-python = ">=3.10"
