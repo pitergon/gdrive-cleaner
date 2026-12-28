@@ -1,0 +1,26 @@
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+      - id: check-yaml
+      - id: check-json
+
+  - repo: local
+    hooks:
+      - id: block-credential-files
+        name: Block credential and .env files
+        entry: 'python -c "import re, sys; pat = re.compile(r''(^|/)(service_account.*\.json|.*credentials.*\.json|token.*\.json|oauth.*\.json|\.env(\..*)?)$''); bad = [f for f in sys.argv[1:] if pat.search(f) and not f.endswith((''.example'', ''.template''))]; sys.exit(''\n''.join(f''Blocked secret file - {f}'' for f in bad) or 0)"'
+        language: system
+        stages: [pre-commit]
+
+      - id: pytest-unit
+        name: Run unit tests before push
+        entry: pytest -m "not integration" -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
